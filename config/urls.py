@@ -7,8 +7,8 @@ from rest_framework.authtoken.views import obtain_auth_token
 
 schema_view = get_schema_view(
     openapi.Info(
-        title="API Documentation",
-        default_version='v1',
+        title="API Documentation NEW",
+        default_version='v1.1',
     ),
     public=True,
     permission_classes=(AllowAny,),
