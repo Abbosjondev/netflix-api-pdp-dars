@@ -19,9 +19,10 @@ jobs:
         echo "POSTGRES_USER=netflix_user" >> .env
         echo "POSTGRES_PASSWORD=passwod" >> .env
 
-    - name: Run Tests with Docker Compose
+    - name: Build and Run Linter & Tests
       run: |
         docker compose up -d --build
+        docker compose exec -T web flake8 .
         docker compose exec -T web python manage.py test
 
   deploy:
@@ -36,6 +37,7 @@ jobs:
         host: 20.74.252.174
         username: abbosjon
         key: ${{ secrets.AZURE_SSH_KEY }}
+        script_stop: true
         script: |
           cd /home/abbosjon/netflix
           git pull origin main
