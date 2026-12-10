@@ -8,7 +8,7 @@ from rest_framework import filters
 from django_filters.rest_framework import DjangoFilterBackend
 from movie.models import Actor, Comment, Movie
 from movie.serializers import ActorSerializer, CommentSerializer, MovieActorSerializer, MovieSerializer
-from rest_framework.permissions import IsAuthenticated, IsAuthenticatedOrReadOnly
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.authentication import TokenAuthentication
 
 # class MovieAPIView(APIView):
@@ -22,6 +22,7 @@ from rest_framework.authentication import TokenAuthentication
 #         actors = Actor.objects.all()
 #         serializer = ActorSerializer(actors, many=True)
 #         return Response(data=serializer.data)
+
 
 class MovieViewSet(ModelViewSet):
     queryset = Movie.objects.all()
@@ -43,20 +44,20 @@ class MovieViewSet(ModelViewSet):
     @action(detail=True, methods=['POST'], url_path='add-actor', serializer_class=MovieActorSerializer)
     def add_actor(self, request, pk=None):
         movie, actor = self._get_movie_and_actor(request)
-        movie.actors.add(actor) # type: ignore
+        movie.actors.add(actor)  # type: ignore
         return Response({'status': f"{actor.name} added successfully"})
-
 
     @action(detail=True, methods=['DELETE'], url_path='remove-actor', serializer_class=MovieActorSerializer)
     def remove_actor(self, request, pk=None):
         movie, actor = self._get_movie_and_actor(request)
-        movie.actors.remove(actor) # type: ignore
-        return Response({'status': f"{actor.name} removed successfully"}) 
+        movie.actors.remove(actor)  # type: ignore
+        return Response({'status': f"{actor.name} removed successfully"})
 
 
 class ActorViewSet(ModelViewSet):
     queryset = Actor.objects.all()
     serializer_class = ActorSerializer
+
 
 class MovieActorAPIView(ListAPIView):
     serializer_class = ActorSerializer
@@ -64,7 +65,8 @@ class MovieActorAPIView(ListAPIView):
     def get_queryset(self):
         movie_id = self.kwargs['id']
         movie = get_object_or_404(Movie, pk=movie_id)
-        return movie.actors.all() # type: ignore
+        return movie.actors.all()  # type: ignore
+
 
 class CommentAPIView(APIView):
     authentication_classes = [TokenAuthentication]  # noqa: RUF012

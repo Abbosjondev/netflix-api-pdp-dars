@@ -1,6 +1,6 @@
 from django.urls import include, path
 # from movie.views import ActorAPIView, MovieAPIView
-from movie.serializers import MovieActorSerializer
+# from movie.serializers import MovieActorSerializer
 from movie.views import ActorViewSet, CommentAPIView, MovieActorAPIView, MovieViewSet
 from rest_framework.routers import DefaultRouter
 

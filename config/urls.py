@@ -1,6 +1,6 @@
 from django.contrib import admin
 from rest_framework.permissions import AllowAny
-from drf_yasg import openapi 
+from drf_yasg import openapi
 from drf_yasg.views import get_schema_view
 from django.urls import include, path
 from rest_framework.authtoken.views import obtain_auth_token
